@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Asesmen SMANSA Mukomuko</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+header{
+    background:#2c3e50;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+nav{
+    background:#34495e;
+    padding:10px;
+    text-align:center;
+}
+nav button{
+    background:#3498db;
+    border:none;
+    color:white;
+    padding:8px 15px;
+    margin:5px;
+    border-radius:5px;
+    cursor:pointer;
+}
+nav button:hover{
+    background:#2980b9;
+}
+.container{
+    padding:20px;
+    text-align:center;
+}
+.hidden{display:none;}
+.card{
+    background:white;
+    padding:20px;
+    max-width:500px;
+    margin:20px auto;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>PORTAL ASESMEN ONLINE</h2>
+<p>SMANSA Mukomuko</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Beranda</button>
+<button onclick="showPage('login')">Login Siswa</button>
+<button onclick="showPage('info')">Info</button>
+</nav>
+
+<div class="container">
+
+<div id="home" class="card">
+<h3>Selamat Datang</h3>
+<p>Portal resmi Asesmen Online SMANSA Mukomuko.</p>
+</div>
+
+<div id="login" class="card hidden">
+<h3>Login Siswa</h3>
+<input type="text" id="nama" placeholder="Masukkan Nama"><br><br>
+<button onclick="masukUjian()">Masuk Ujian</button>
+</div>
+
+<div id="info" class="card hidden">
+<h3>Informasi</h3>
+<p>Ujian dilakukan secara online.</p>
+<p>Pastikan koneksi stabil.</p>
+<p>Dilarang membuka tab lain.</p>
+</div>
+
+<div id="ujian" class="card hidden">
+<h3>Soal Ujian</h3>
+<div id="soal"></div><br>
+<button onclick="next()">Selanjutnya</button>
+</div>
+
+<div id="hasil" class="card hidden">
+<h3>Hasil Ujian</h3>
+<p id="nilai"></p>
+<button onclick="location.reload()">Kembali ke Portal</button>
+</div>
+
+</div>
+
+<script>
+const soalData = [
+{
+soal:"1. Ibu kota Indonesia adalah?",
+pilihan:["Bandung","Jakarta","Surabaya","Medan"],
+jawaban:1
+},
+{
+soal:"2. 5 x 6 = ?",
+pilihan:["25","30","35","40"],
+jawaban:1
+}
+];
+
+let index=0;
+let skor=0;
+
+function showPage(id){
+document.querySelectorAll('.card').forEach(e=>e.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+function masukUjian(){
+let nama=document.getElementById("nama").value;
+if(nama===""){
+alert("Isi nama dulu!");
+return;
+}
+showPage("ujian");
+tampilSoal();
+}
+
+function tampilSoal(){
+let data=soalData[index];
+let html="<p>"+data.soal+"</p>";
+data.pilihan.forEach((p,i)=>{
+html+=`<input type="radio" name="jawab" value="${i}"> ${p}<br>`;
+});
+document.getElementById("soal").innerHTML=html;
+}
+
+function next(){
+let pilih=document.querySelector('input[name="jawab"]:checked');
+if(!pilih){
+alert("Pilih jawaban dulu!");
+return;
+}
+if(parseInt(pilih.value)===soalData[index].jawaban){
+skor+=50;
+}
+index++;
+if(index<soalData.length){
+tampilSoal();
+}else{
+selesai();
+}
+}
+
+function selesai(){
+showPage("hasil");
+document.getElementById("nilai").innerText="Skor kamu: "+skor;
+}
+</script>
+
+</body>
+</html>
